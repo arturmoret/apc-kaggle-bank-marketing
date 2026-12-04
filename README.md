@@ -31,10 +31,10 @@ Després, obre cas_kaggle_bank_marketing.ipynb amb Jupyter o amb VS Code i execu
 Apartats fets:
 
 1. Introducció a la base de dades
+2. Anàlisi d'atributs
 
 Apartats pendents:
 
-2. Anàlisi d'atributs
 3. Preprocessat i protocol de validació
 4. Models i comparativa
 5. Resultats
@@ -50,3 +50,27 @@ Només l'11,3 % dels clients contracten. Un model que digués sempre que no ence
 ![Distribució de y](figures/distribucio_y.png)
 
 Figura 1. Distribució de la variable objectiu.
+
+## 2. Anàlisi d'atributs
+
+El percentatge de yes canvia molt amb el temps. Passa del 2,1 % a les primeres trucades al 52,1 % a les darreres, al mateix temps que l'euríbor cau per la crisi financera. Per això cal fer també una validació temporal, a més de l'aleatòria.
+
+![Evolució temporal](figures/evolucio_temporal.png)
+
+Figura 2. Percentatge de yes i euríbor a 3 mesos en 20 blocs de files consecutives, en ordre de data.
+
+Els atributs que més es relacionen amb y són el resultat de la campanya anterior, les variables econòmiques, el tipus de contacte i la feina. Hi ha tres casos que necessiten un tractament especial:
+
+- **duration:** la durada de la trucada té la correlació més alta amb y, 0,41, però només es coneix quan la trucada ja ha acabat. És data leakage i no pot entrar al model final.
+- **pdays:** el 96,3 % dels valors són 999. Segons la documentació vol dir que el banc no havia contactat mai el client, però hi ha 4.110 clients amb 999 que sí que tenien contactes anteriors. El que porta informació és si se'n coneix el valor, i per això val més convertir-la en una variable de sí o no.
+- **unknown:** a default és el 20,9 % de les files i aquests clients contracten menys de la meitat que els altres. Porta informació i val més deixar-lo com una categoria més.
+
+![Variables categòriques](figures/categoriques.png)
+
+Figura 3. Percentatge de yes per categoria. La línia discontínua és la mitjana global.
+
+Tres de les variables econòmiques, emp.var.rate, euribor3m i nr.employed, estan molt correlacionades entre elles, amb correlacions d'entre 0,91 i 0,97.
+
+![Correlacions](figures/correlacions.png)
+
+Figura 4. Correlacions entre les variables numèriques i contracta, que val 1 si el client contracta.
