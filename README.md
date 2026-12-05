@@ -2,7 +2,7 @@
 
 Artur Moret González, NIU 1641036. Aprenentatge Computacional, UAB, curs 2026-27.
 
-Predicció de la contractació de dipòsits a termini en les campanyes de màrqueting telefònic d'un banc portuguès. Tot el treball és al notebook cas_kaggle_bank_marketing.ipynb, i aquest README en resumeix els resultats. Les figures del README són un resum de les del notebook i tenen numeració pròpia.
+Predicció de la contractació de dipòsits a termini en les campanyes de màrqueting telefònic d'un banc portuguès. Tot el treball és al notebook cas_kaggle_bank_marketing.ipynb, i aquest README en resumeix els resultats. Les figures i les taules del README són un resum de les del notebook i tenen numeració pròpia.
 
 ## Dades
 
@@ -26,16 +26,18 @@ pip install -r requirements.txt
 
 Després, obre cas_kaggle_bank_marketing.ipynb amb Jupyter o amb VS Code i executa totes les cel·les. He fet servir Python 3.14.
 
+La partició aleatòria i la validació creuada fan servir la llavor 13, així que els resultats surten iguals a cada execució.
+
 ## Estat del treball
 
 Apartats fets:
 
 1. Introducció a la base de dades
 2. Anàlisi d'atributs
+3. Preprocessat i protocol de validació
 
 Apartats pendents:
 
-3. Preprocessat i protocol de validació
 4. Models i comparativa
 5. Resultats
 6. Conclusions i model card
@@ -74,3 +76,18 @@ Tres de les variables econòmiques, emp.var.rate, euribor3m i nr.employed, estan
 ![Correlacions](figures/correlacions.png)
 
 Figura 4. Correlacions entre les variables numèriques i contracta, que val 1 si el client contracta.
+
+## 3. Preprocessat i protocol de validació
+
+Després de treure les 12 files duplicades queden 41.176 clients i 19 atributs. Les variables categòriques passen per un one-hot i les numèriques per una estandardització, dins d'un Pipeline perquè tot s'ajusti només amb les dades d'entrenament.
+
+Taula 1. Protocol de validació.
+
+| Peça | Decisió |
+|---|---|
+| Partició principal | Aleatòria i estratificada, 80 % de train i 20 % de test, amb un 11,3 % de yes a tots dos |
+| Partició temporal | Dins del train, el 80 % de trucades més antigues per entrenar i el 20 % més recent com a validació, amb un 6,4 % i un 30,8 % de yes |
+| Selecció | GridSearchCV amb StratifiedKFold de 5 particions dins del train |
+| Mètrica principal | Average precision, perquè les classes estan desequilibrades |
+| Baseline | Dir sempre que no, amb una average precision de 0,113 |
+| Test | Una sola vegada, amb el model final i el llindar ja tancats |
