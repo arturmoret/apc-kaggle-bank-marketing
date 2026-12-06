@@ -1,0 +1,370 @@
+{
+  "k-NN": {
+    "millors_params": {
+      "model__n_neighbors": 101
+    },
+    "ap_mitjana": 0.43699075336463844,
+    "ap_desviacio": 0.016034554544390275,
+    "ap_per_fold": [
+      0.42952501594149317,
+      0.41056241432118,
+      0.45346289060711426,
+      0.43834485309820714,
+      0.45305859285519795
+    ],
+    "roc_auc_mitjana": 0.7833482381361142,
+    "minuts": 0.4,
+    "totes": [
+      {
+        "params": {
+          "model__n_neighbors": 5
+        },
+        "ap": 0.3216571571350363
+      },
+      {
+        "params": {
+          "model__n_neighbors": 25
+        },
+        "ap": 0.4200789186792808
+      },
+      {
+        "params": {
+          "model__n_neighbors": 51
+        },
+        "ap": 0.43236478583488613
+      },
+      {
+        "params": {
+          "model__n_neighbors": 101
+        },
+        "ap": 0.43699075336463844
+      },
+      {
+        "params": {
+          "model__n_neighbors": 201
+        },
+        "ap": 0.43626986717177313
+      },
+      {
+        "params": {
+          "model__n_neighbors": 301
+        },
+        "ap": 0.4361389650532407
+      }
+    ]
+  },
+  "Regressió logística": {
+    "millors_params": {
+      "model__C": 1,
+      "model__class_weight": null
+    },
+    "ap_mitjana": 0.4504917696021053,
+    "ap_desviacio": 0.01806460467588535,
+    "ap_per_fold": [
+      0.4504297141249459,
+      0.41629657119083474,
+      0.46644463642404604,
+      0.4551542519846648,
+      0.46413367428603536
+    ],
+    "roc_auc_mitjana": 0.7891329096877774,
+    "minuts": 0.2,
+    "totes": [
+      {
+        "params": {
+          "model__C": 0.01,
+          "model__class_weight": null
+        },
+        "ap": 0.44629019459285874
+      },
+      {
+        "params": {
+          "model__C": 0.01,
+          "model__class_weight": "balanced"
+        },
+        "ap": 0.44164707836678313
+      },
+      {
+        "params": {
+          "model__C": 0.1,
+          "model__class_weight": null
+        },
+        "ap": 0.4501533170522734
+      },
+      {
+        "params": {
+          "model__C": 0.1,
+          "model__class_weight": "balanced"
+        },
+        "ap": 0.44560185701178323
+      },
+      {
+        "params": {
+          "model__C": 1,
+          "model__class_weight": null
+        },
+        "ap": 0.4504917696021053
+      },
+      {
+        "params": {
+          "model__C": 1,
+          "model__class_weight": "balanced"
+        },
+        "ap": 0.4467702549420499
+      },
+      {
+        "params": {
+          "model__C": 10,
+          "model__class_weight": null
+        },
+        "ap": 0.45015969470189043
+      },
+      {
+        "params": {
+          "model__C": 10,
+          "model__class_weight": "balanced"
+        },
+        "ap": 0.446816715367524
+      }
+    ]
+  },
+  "SVM": {
+    "millors_params": {
+      "model__C": 0.1,
+      "model__class_weight": null
+    },
+    "ap_mitjana": 0.4061919881117067,
+    "ap_desviacio": 0.01081616219265129,
+    "ap_per_fold": [
+      0.4015005789860069,
+      0.3903874317223868,
+      0.40311500499948033,
+      0.41438376340618466,
+      0.4215731614444749
+    ],
+    "roc_auc_mitjana": 0.7030104074487682,
+    "minuts": 31.7,
+    "totes": [
+      {
+        "params": {
+          "model__C": 0.01,
+          "model__class_weight": null
+        },
+        "ap": 0.39690873287613987
+      },
+      {
+        "params": {
+          "model__C": 0.01,
+          "model__class_weight": "balanced"
+        },
+        "ap": 0.3961479206235622
+      },
+      {
+        "params": {
+          "model__C": 0.1,
+          "model__class_weight": null
+        },
+        "ap": 0.4061919881117067
+      },
+      {
+        "params": {
+          "model__C": 0.1,
+          "model__class_weight": "balanced"
+        },
+        "ap": 0.366903918873525
+      },
+      {
+        "params": {
+          "model__C": 1,
+          "model__class_weight": null
+        },
+        "ap": 0.4030949628590519
+      },
+      {
+        "params": {
+          "model__C": 1,
+          "model__class_weight": "balanced"
+        },
+        "ap": 0.3596842352722122
+      },
+      {
+        "params": {
+          "model__C": 10,
+          "model__class_weight": null
+        },
+        "ap": 0.37260778719661614
+      },
+      {
+        "params": {
+          "model__C": 10,
+          "model__class_weight": "balanced"
+        },
+        "ap": 0.312606808092991
+      }
+    ]
+  },
+  "Random Forest": {
+    "millors_params": {
+      "model__class_weight": null,
+      "model__max_depth": 16,
+      "model__min_samples_leaf": 10
+    },
+    "ap_mitjana": 0.4735195064225093,
+    "ap_desviacio": 0.016270720425449393,
+    "ap_per_fold": [
+      0.4678611388284009,
+      0.4479453868498499,
+      0.4921123764642124,
+      0.4695423682738273,
+      0.4901362616962558
+    ],
+    "roc_auc_mitjana": 0.7986230306351305,
+    "minuts": 4.1,
+    "totes": [
+      {
+        "params": {
+          "model__class_weight": null,
+          "model__max_depth": 8,
+          "model__min_samples_leaf": 1
+        },
+        "ap": 0.4677727691131418
+      },
+      {
+        "params": {
+          "model__class_weight": null,
+          "model__max_depth": 8,
+          "model__min_samples_leaf": 10
+        },
+        "ap": 0.4687299671341109
+      },
+      {
+        "params": {
+          "model__class_weight": null,
+          "model__max_depth": 8,
+          "model__min_samples_leaf": 25
+        },
+        "ap": 0.46511808052551035
+      },
+      {
+        "params": {
+          "model__class_weight": null,
+          "model__max_depth": 16,
+          "model__min_samples_leaf": 1
+        },
+        "ap": 0.4605855401378668
+      },
+      {
+        "params": {
+          "model__class_weight": null,
+          "model__max_depth": 16,
+          "model__min_samples_leaf": 10
+        },
+        "ap": 0.4735195064225093
+      },
+      {
+        "params": {
+          "model__class_weight": null,
+          "model__max_depth": 16,
+          "model__min_samples_leaf": 25
+        },
+        "ap": 0.47034355634678493
+      },
+      {
+        "params": {
+          "model__class_weight": null,
+          "model__max_depth": null,
+          "model__min_samples_leaf": 1
+        },
+        "ap": 0.4119117634436494
+      },
+      {
+        "params": {
+          "model__class_weight": null,
+          "model__max_depth": null,
+          "model__min_samples_leaf": 10
+        },
+        "ap": 0.47273646460957897
+      },
+      {
+        "params": {
+          "model__class_weight": null,
+          "model__max_depth": null,
+          "model__min_samples_leaf": 25
+        },
+        "ap": 0.4713360272499795
+      },
+      {
+        "params": {
+          "model__class_weight": "balanced",
+          "model__max_depth": 8,
+          "model__min_samples_leaf": 1
+        },
+        "ap": 0.4643876359605188
+      },
+      {
+        "params": {
+          "model__class_weight": "balanced",
+          "model__max_depth": 8,
+          "model__min_samples_leaf": 10
+        },
+        "ap": 0.4668411646827121
+      },
+      {
+        "params": {
+          "model__class_weight": "balanced",
+          "model__max_depth": 8,
+          "model__min_samples_leaf": 25
+        },
+        "ap": 0.46450287428909426
+      },
+      {
+        "params": {
+          "model__class_weight": "balanced",
+          "model__max_depth": 16,
+          "model__min_samples_leaf": 1
+        },
+        "ap": 0.43544668678659415
+      },
+      {
+        "params": {
+          "model__class_weight": "balanced",
+          "model__max_depth": 16,
+          "model__min_samples_leaf": 10
+        },
+        "ap": 0.4734521277324588
+      },
+      {
+        "params": {
+          "model__class_weight": "balanced",
+          "model__max_depth": 16,
+          "model__min_samples_leaf": 25
+        },
+        "ap": 0.471019141226156
+      },
+      {
+        "params": {
+          "model__class_weight": "balanced",
+          "model__max_depth": null,
+          "model__min_samples_leaf": 1
+        },
+        "ap": 0.410572736359878
+      },
+      {
+        "params": {
+          "model__class_weight": "balanced",
+          "model__max_depth": null,
+          "model__min_samples_leaf": 10
+        },
+        "ap": 0.4723645843346039
+      },
+      {
+        "params": {
+          "model__class_weight": "balanced",
+          "model__max_depth": null,
+          "model__min_samples_leaf": 25
+        },
+        "ap": 0.47035905028771496
+      }
+    ]
+  }
+}

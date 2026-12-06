@@ -16,6 +16,7 @@ Predicció de la contractació de dipòsits a termini en les campanyes de màrqu
 - **cas_kaggle_bank_marketing.ipynb:** el notebook amb tot el treball, executat i amb les sortides.
 - **data/:** el fitxer de dades i bank-additional-names.txt, la documentació de les variables.
 - **figures/:** les figures que genera el notebook.
+- **resultats_cerca.json:** els resultats de la cerca d'hiperparàmetres. Si existeix, el notebook els llegeix en lloc de repetir la cerca, que tarda força. Per tornar-la a fer, només cal esborrar-lo.
 - **requirements.txt:** les llibreries i les versions que he fet servir.
 
 ## Com executar-lo
@@ -26,7 +27,7 @@ pip install -r requirements.txt
 
 Després, obre cas_kaggle_bank_marketing.ipynb amb Jupyter o amb VS Code i executa totes les cel·les. He fet servir Python 3.14.
 
-La partició aleatòria i la validació creuada fan servir la llavor 13, així que els resultats surten iguals a cada execució.
+La partició aleatòria, la validació creuada i el Random Forest fan servir la llavor 13, així que els resultats surten iguals a cada execució.
 
 ## Estat del treball
 
@@ -35,10 +36,10 @@ Apartats fets:
 1. Introducció a la base de dades
 2. Anàlisi d'atributs
 3. Preprocessat i protocol de validació
+4. Models i comparativa
 
 Apartats pendents:
 
-4. Models i comparativa
 5. Resultats
 6. Conclusions i model card
 7. Declaració d'ús d'IA
@@ -91,3 +92,31 @@ Taula 1. Protocol de validació.
 | Mètrica principal | Average precision, perquè les classes estan desequilibrades |
 | Baseline | Dir sempre que no, amb una average precision de 0,113 |
 | Test | Una sola vegada, amb el model final i el llindar ja tancats |
+
+## 4. Models i comparativa
+
+Primer he comprovat què passa amb duration. Amb aquesta variable la regressió logística passa de 0,45 a 0,60 d'average precision, però és una millora que no es pot aprofitar, perquè la durada només es coneix després de la trucada.
+
+Després he comparat quatre models sense duration, amb GridSearchCV i validació creuada de 5 folds.
+
+Taula 2. Average precision i ROC-AUC en validació creuada, amb els millors hiperparàmetres de cada model i el temps de la cerca.
+
+| Model | Millors hiperparàmetres | Average precision | ROC-AUC | Minuts de cerca |
+|---|---|---|---|---|
+| Random Forest | max_depth 16, min_samples_leaf 10 | 0,474 ± 0,016 | 0,799 | 4,1 |
+| Regressió logística | C igual a 1 | 0,450 ± 0,018 | 0,789 | 0,2 |
+| k-NN | n_neighbors igual a 101 | 0,437 ± 0,016 | 0,783 | 0,4 |
+| SVM amb kernel RBF | C igual a 0,1 | 0,406 ± 0,011 | 0,703 | 31,7 |
+| Baseline | Dir sempre que no | 0,113 | 0,500 | 0 |
+
+![Comparativa de models](figures/comparativa_models.png)
+
+Figura 5. Average precision de cada model en validació creuada, amb la desviació entre folds.
+
+![Corbes de validació](figures/corbes_validacio.png)
+
+Figura 6. Corbes ROC i precision-recall dels quatre models, amb les puntuacions de validació creuada.
+
+**Model final: Random Forest.** Té l'average precision més alta i guanya la regressió logística als 5 folds de la validació creuada, per entre 0,014 i 0,032.
+
+**Validació temporal:** si els models s'entrenen amb les trucades més antigues del train i es proven amb les més recents, la ROC-AUC baixa. La del Random Forest passa de 0,799 a 0,733, i la de la regressió logística, de 0,789 a 0,747, que hi queda una mica per sobre. Mantinc el Random Forest perquè la diferència és petita i és una sola partició, però la validació aleatòria és optimista per a un ús real.
