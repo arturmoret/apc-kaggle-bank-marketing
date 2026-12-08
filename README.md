@@ -37,10 +37,10 @@ Apartats fets:
 2. Anàlisi d'atributs
 3. Preprocessat i protocol de validació
 4. Models i comparativa
+5. Resultats
 
 Apartats pendents:
 
-5. Resultats
 6. Conclusions i model card
 7. Declaració d'ús d'IA
 
@@ -120,3 +120,36 @@ Figura 6. Corbes ROC i precision-recall dels quatre models, amb les puntuacions 
 **Model final: Random Forest.** Té l'average precision més alta i guanya la regressió logística als 5 folds de la validació creuada, per entre 0,014 i 0,032.
 
 **Validació temporal:** si els models s'entrenen amb les trucades més antigues del train i es proven amb les més recents, la ROC-AUC baixa. La del Random Forest passa de 0,799 a 0,733, i la de la regressió logística, de 0,789 a 0,747, que hi queda una mica per sobre. Mantinc el Random Forest perquè la diferència és petita i és una sola partició, però la validació aleatòria és optimista per a un ús real.
+
+## 5. Resultats
+
+El llindar l'he triat amb les prediccions de validació del train, suposant que cada trucada costa 5 € i que cada contracte deixa 50 €. El llindar amb menys cost és 0,12. Després he avaluat el model final una sola vegada amb el test.
+
+Al test, el Random Forest té una average precision de 0,469 i una ROC-AUC de 0,807.
+
+Taula 3. Polítiques de trucades al test.
+
+| Política | Clients trucats | Precisió | Recall | Cost per client |
+|---|---|---|---|---|
+| No trucar a ningú | 0 % | 0 | 0 | 5,07 € |
+| Trucar a tothom | 100 % | 0,113 | 1 | 4,44 € |
+| Model amb llindar 0,5 | 4,7 % | 0,628 | 0,260 | 3,84 € |
+| Model amb llindar 0,12 | 18,7 % | 0,390 | 0,648 | 2,36 € |
+
+Amb el llindar de 0,12, el banc truca a menys d'una cinquena part dels clients i troba prop de dos terços dels que contracten.
+
+![Resultats al test](figures/resultats_test.png)
+
+Figura 7. Corba ROC, corba precision-recall i matriu de confusió del model final al test.
+
+L'auditoria per subgrups mostra que el model no tracta igual tots els grups. Troba el 96 % dels clients de 60 anys o més que contracten, però només el 55 % dels de 30 a 59 anys i el 26 % dels blue-collar.
+
+![Subgrups per edat](figures/subgrups_edat.png)
+
+Figura 8. Precisió i recall per grup d'edat al test, amb el llindar de 0,12.
+
+Els atributs més importants del Random Forest són les variables econòmiques, que sumen gairebé la meitat de la importància, i després els relacionats amb la campanya anterior i l'edat.
+
+![Importància dels atributs](figures/importancia_atributs.png)
+
+Figura 9. Els 15 atributs més importants del Random Forest.
