@@ -29,21 +29,6 @@ Després, obre cas_kaggle_bank_marketing.ipynb amb Jupyter o amb VS Code i execu
 
 La partició aleatòria, la validació creuada i el Random Forest fan servir la llavor 13, així que els resultats surten iguals a cada execució.
 
-## Estat del treball
-
-Apartats fets:
-
-1. Introducció a la base de dades
-2. Anàlisi d'atributs
-3. Preprocessat i protocol de validació
-4. Models i comparativa
-5. Resultats
-
-Apartats pendents:
-
-6. Conclusions i model card
-7. Declaració d'ús d'IA
-
 ## 1. Introducció a la base de dades
 
 Cada fila és un client contactat durant una campanya del banc, entre maig de 2008 i novembre de 2010. Hi ha 20 atributs en quatre blocs, que són les dades del client, el darrer contacte, la campanya i el context econòmic. La variable objectiu y diu si el client contracta un dipòsit a termini.
@@ -153,3 +138,18 @@ Els atributs més importants del Random Forest són les variables econòmiques, 
 ![Importància dels atributs](figures/importancia_atributs.png)
 
 Figura 9. Els 15 atributs més importants del Random Forest.
+
+## 6. Conclusions
+
+1. El context econòmic pesa molt. El percentatge de yes passa del 2 % al 52 % al llarg del període, al mateix temps que cau l'euríbor, i al model les variables econòmiques sumen gairebé la meitat de la importància.
+2. duration és data leakage i l'he treta, encara que amb ella els resultats semblarien molt millors.
+3. El millor model és el Random Forest, amb una average precision de 0,474 en validació i de 0,469 al test, davant del 0,113 de la baseline. Guanya la regressió logística als 5 folds.
+4. El llindar triat pel cost redueix el cost per client de 4,44 € trucant a tothom a 2,36 €.
+5. La validació temporal mostra que el model perd qualitat amb dades posteriors a l'entrenament, i que s'ha de tornar a entrenar si el context canvia.
+6. El recall és molt més baix per als clients de 30 a 59 anys i per als blue-collar.
+
+**Condició de no ús:** el model no s'ha de fer servir per descartar clients de manera automàtica, ni en un context econòmic diferent del de les dades sense tornar-lo a validar. La model card completa és a l'apartat 6.2 del notebook.
+
+## Declaració d'ús d'IA
+
+És a l'apartat 7 del notebook.
