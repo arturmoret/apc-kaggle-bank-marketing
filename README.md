@@ -27,13 +27,13 @@ pip install -r requirements.txt
 
 Després, obre cas_kaggle_bank_marketing.ipynb amb Jupyter o amb VS Code i executa totes les cel·les. He fet servir Python 3.14.
 
-La partició aleatòria, la validació creuada i el Random Forest fan servir la llavor 13, així que els resultats surten iguals a cada execució.
+La partició aleatòria, la validació creuada i el Random Forest fan servir la llavor 13, i els resultats surten iguals a cada execució.
 
 ## 1. Introducció a la base de dades
 
 Cada fila és un client contactat durant una campanya del banc, entre maig de 2008 i novembre de 2010. Hi ha 20 atributs en quatre blocs, que són les dades del client, el darrer contacte, la campanya i el context econòmic. La variable objectiu y diu si el client contracta un dipòsit a termini.
 
-Només l'11,3 % dels clients contracten. Un model que digués sempre que no encertaria el 88,7 % dels casos, i per això l'accuracy no serveix per triar el model.
+Només l'11,3 % dels clients contracten. Un model que digués sempre que no ja encertaria el 88,7 % dels casos. L'accuracy no serveix per triar el model.
 
 ![Distribució de y](figures/distribucio_y.png)
 
@@ -41,7 +41,7 @@ Figura 1. Distribució de la variable objectiu.
 
 ## 2. Anàlisi d'atributs
 
-El percentatge de yes canvia molt amb el temps. Passa del 2,1 % a les primeres trucades al 52,1 % a les darreres, al mateix temps que l'euríbor cau per la crisi financera. Per això cal fer també una validació temporal, a més de l'aleatòria.
+El percentatge de yes canvia molt amb el temps. Passa del 2,1 % a les primeres trucades al 52,1 % a les darreres, al mateix temps que l'euríbor cau per la crisi financera. Amb un canvi així, cal una validació temporal a més de l'aleatòria.
 
 ![Evolució temporal](figures/evolucio_temporal.png)
 
@@ -50,7 +50,7 @@ Figura 2. Percentatge de yes i euríbor a 3 mesos en 20 blocs de files consecuti
 Els atributs que més es relacionen amb y són el resultat de la campanya anterior, les variables econòmiques, el tipus de contacte i la feina. Hi ha tres casos que necessiten un tractament especial:
 
 - **duration:** la durada de la trucada té la correlació més alta amb y, 0,41, però només es coneix quan la trucada ja ha acabat. És data leakage i no pot entrar al model final.
-- **pdays:** el 96,3 % dels valors són 999. Segons la documentació vol dir que el banc no havia contactat mai el client, però hi ha 4.110 clients amb 999 que sí que tenien contactes anteriors. El que porta informació és si se'n coneix el valor, i per això val més convertir-la en una variable de sí o no.
+- **pdays:** el 96,3 % dels valors són 999. Segons la documentació vol dir que el banc no havia contactat mai el client, però hi ha 4.110 clients amb 999 que sí que tenien contactes anteriors. El que porta informació és si se'n coneix el valor, i la converteixo en una variable de sí o no.
 - **unknown:** a default és el 20,9 % de les files i aquests clients contracten menys de la meitat que els altres. Porta informació i val més deixar-lo com una categoria més.
 
 ![Variables categòriques](figures/categoriques.png)
@@ -80,7 +80,7 @@ Taula 1. Protocol de validació.
 
 ## 4. Models i comparativa
 
-Primer he comprovat què passa amb duration. Amb aquesta variable la regressió logística passa de 0,45 a 0,60 d'average precision, però és una millora que no es pot aprofitar, perquè la durada només es coneix després de la trucada.
+Primer he comprovat què passa amb duration. Amb aquesta variable la regressió logística passa de 0,45 a 0,60 d'average precision. És una millora que no es pot aprofitar, perquè la durada només es coneix després de la trucada.
 
 Després he comparat quatre models sense duration, amb GridSearchCV i validació creuada de 5 folds.
 
@@ -141,9 +141,9 @@ Figura 9. Els 15 atributs més importants del Random Forest.
 
 ## 6. Conclusions
 
-1. El context econòmic pesa molt. El percentatge de yes passa del 2 % al 52 % al llarg del període, al mateix temps que cau l'euríbor, i al model les variables econòmiques sumen gairebé la meitat de la importància.
+1. El context econòmic pesa molt. El percentatge de yes passa del 2 % al 52 % mentre cau l'euríbor, i al model les variables econòmiques sumen gairebé la meitat de la importància.
 2. duration és data leakage i l'he treta, encara que amb ella els resultats semblarien molt millors.
-3. El millor model és el Random Forest, amb una average precision de 0,474 en validació i de 0,469 al test, davant del 0,113 de la baseline. Guanya la regressió logística als 5 folds.
+3. El millor model és el Random Forest, amb una average precision de 0,474 en validació i de 0,469 al test, davant del 0,113 de la baseline, i guanya la regressió logística als 5 folds.
 4. El llindar triat pel cost redueix el cost per client de 4,44 € trucant a tothom a 2,36 €.
 5. La validació temporal mostra que el model perd qualitat amb dades posteriors a l'entrenament, i que s'ha de tornar a entrenar si el context canvia.
 6. El recall és molt més baix per als clients de 30 a 59 anys i per als blue-collar.
